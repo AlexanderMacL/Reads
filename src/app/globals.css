@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fdf8f1;
+  --surface: #ffffff;
+  --surface-2: #f6efe4;
+  --ink: #2b2118;
+  --ink-soft: #6b5c4d;
+  --line: #eadfce;
+  --brand: #e2622b;
+  --brand-ink: #ffffff;
+  --brand-soft: #fde5d8;
+  --accent: #2f7d6d;
+  --accent-soft: #dcefe9;
+  --warn: #b7791f;
+  --warn-soft: #fdf1d6;
+  --danger: #c0392b;
+  --danger-soft: #fbe2df;
+  --star: #f4b400;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1b1612;
+  --surface: #251f1a;
+  --surface-2: #2f2721;
+  --ink: #f4ece3;
+  --ink-soft: #bcae9f;
+  --line: #3e342c;
+  --brand: #f07a45;
+  --brand-ink: #1b1612;
+  --brand-soft: #4a2a1c;
+  --accent: #5fbfa9;
+  --accent-soft: #1f3b35;
+  --warn: #e0a54a;
+  --warn-soft: #3d3020;
+  --danger: #ef7466;
+  --danger-soft: #45231f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1612;
+    --surface: #251f1a;
+    --surface-2: #2f2721;
+    --ink: #f4ece3;
+    --ink-soft: #bcae9f;
+    --line: #3e342c;
+    --brand: #f07a45;
+    --brand-ink: #1b1612;
+    --brand-soft: #4a2a1c;
+    --accent: #5fbfa9;
+    --accent-soft: #1f3b35;
+    --warn: #e0a54a;
+    --warn-soft: #3d3020;
+    --danger: #ef7466;
+    --danger-soft: #45231f;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-star: var(--star);
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-brand-ink transition hover:brightness-105 active:scale-[.98] disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink transition hover:bg-surface-2 disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-danger/40 bg-danger-soft px-3 py-2 text-sm font-semibold text-danger transition hover:brightness-95;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink-soft/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+  }
+  .label {
+    @apply mb-1 block text-sm font-semibold text-ink;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-ink-soft;
+  }
+  .h1 {
+    @apply text-2xl font-extrabold tracking-tight sm:text-3xl;
+  }
+  .h2 {
+    @apply text-lg font-bold;
+  }
+  .muted {
+    @apply text-sm text-ink-soft;
+  }
+  .link {
+    @apply font-semibold text-brand underline-offset-2 hover:underline;
+  }
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table th {
+    @apply border-b border-line px-2 py-2 font-semibold text-ink-soft;
+  }
+  .table td {
+    @apply border-b border-line px-2 py-2 align-top;
+  }
+}
